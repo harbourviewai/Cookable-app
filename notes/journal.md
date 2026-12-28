@@ -878,3 +878,55 @@ Eight consecutive snapshots, zero movement. The app is built and the code is sou
 ## Suggested focus this week
 Nine consecutive snapshots, zero movement. The code through Day 26 is complete; four mechanical plan-days (store assets, beta builds, submission) are all that remain before the app can ship. Both gates blocking those four days are non-code tasks: host the legal pages today (two hours, any free generator, no cost — this is the ninth time this has been the top action item) and commit to iOS vs Android-only in writing so the plan can stop branching on an open question. A Play Console submission is achievable in August if both gates open this week and the Day 27 sprint follows immediately. A meaningful July window has passed. On distribution: 75 idle days without a waitlist, landing page, or social presence is now a serious launch-day risk that no amount of code quality can offset — even one action (a static waitlist page on the existing domain, one social handle claimed) starts to rebuild that runway. The app is ready. The blockers are two hours of admin and one decision.
 
+
+---
+## 2026-12-28 — Weekly progress check
+
+# Cookable Build Progress
+
+**As of:** 2026-12-28
+
+## Schedule
+- **Plan target:** Day 30 of 30 (submission target was ~2026-05-29, 213 calendar days ago)
+- **Actual progress:** Day 26 of 30 (last code shipped 2026-05-13, 229 days ago)
+- **Variance:** 4 plan-days behind; no repo activity since 2026-05-13 other than these snapshots
+
+## What's done
+- **Week 1 (Days 1-7):** Expo SDK 54 scaffold, brand theme, 4-tab nav, Apple + Google auth (Google validated; Apple pending account), camera + resize + Supabase Storage upload, migrations 001-002
+- **Week 2 (Days 8-14):** `generate-recipes` Edge Function (Claude Sonnet 4.6 vision), camera-to-results loop, editable ingredient list + regen, recipe detail, save/favorite, profile + scan counter, migration 003
+- **Week 3 (Days 15-21):** AdMob banner + interstitial, RevenueCat paywall + webhook (Android; iOS deferred), feature gates, soft prompt, `UserProvider` context, migration 004
+- **Days 22-23:** Pantry tab + grocery list (Plus-only)
+- **Days 24-25:** 8-screen onboarding flow, anonymous first scan, migration 005
+- **Day 26 polish (2026-05-13):** `RecipeLoading.tsx` branded loading scene
+
+## What's in flight
+- `plans/2026-05-09-week-4-polish-and-ship.md`: **Days 22-25 Implemented; Days 26-30 still Draft** (store assets, beta, submission not started)
+- `plans/2026-05-13-recipe-loading-scene.md`: Implemented
+- `week-1-foundation`, `week-2-core-magic`, `week-3-monetization`: Implemented
+
+## What's next (the critical path)
+1. **Host privacy policy + ToS** at `cookable.app/privacy` and `/terms`. Non-code, about 2 hours. Both stores reject submissions without them.
+2. **Decide iOS vs Android-only in writing** (Apple Developer account, $99/yr, still not purchased). Blocks TestFlight and App Store submission.
+3. **Store assets + Play Console setup (Day 27):** listing copy, screenshots, Data Safety, internal-testing track, IAP products (`cookable_plus_monthly`, `cookable_plus_annual`), prod AdMob interstitial IDs in `eas.json`.
+
+## Pre-launch checklist
+- Accounts: 7 / 9 complete (Apple Developer, email marketing service missing)
+- Legal: 0 / 5 complete
+- Brand assets: 5 / 7 complete (store screenshots, press kit outstanding)
+- App readiness: 10 / 13 complete (Sign in with Apple blocked, push untested on device, dark mode not implemented)
+- Pre-launch testing: 0 / 4 complete
+- Distribution prep: 0 / 8 complete
+
+## Risks / blockers
+- **229 days since last code shipped (2026-05-13).** The build has been stalled for over seven months.
+- **Submission target passed 213 days ago.** Four plan-days remain, all unstarted.
+- **Apple Developer account not purchased.** No iOS path until resolved; Android-only is the only viable route right now.
+- **Legal pages not hosted.** Hard store-submission blocker.
+- **Play Console internal-testing track + IAP products not created.** Blocks Android paywall sandbox testing.
+- **AdMob prod interstitial unit IDs missing from `eas.json`.**
+- **Distribution prep at 0 / 8.** No landing page, waitlist, or social presence.
+- **Dependency drift risk:** Expo SDK 54 and the pinned model (`claude-sonnet-4-6`) are seven months old. Expect upgrade work before a production build.
+
+## Suggested focus this week
+The code through Day 26 is complete; what remains is non-code. Host the legal pages and commit in writing to Android-only or buy the Apple account. Then run the Day 27 store-assets sprint and create the Play Console internal-testing track and IAP products. If the project is paused on purpose, say so in CLAUDE.md so these snapshots stop flagging it as a stall. If it's going ahead, budget a short dependency refresh (Expo SDK, model ID) before the production build.
+
